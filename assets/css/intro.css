@@ -49,3 +49,6 @@ html[data-intro-state="opening"] { overflow: hidden; }
 .intro-btn--cta { background: var(--intro-lime); box-shadow: 4px 4px 0 var(--intro-ink); }
 .intro-btn--ghost { background: transparent; border-color: transparent; text-transform: none; text-decoration: underline; }
 .intro-btn--skip { position: absolute; top: 28px; right: 28px; z-index: 2; }
+
+/* Scene props are decorative; each layout file positions them. Unplaced props stay hidden. */
+.intro-prop, .intro-wordmark, .intro-poster, .intro-slogan, .intro-tag { position: absolute; display: none; max-width: none; pointer-events: none; }
