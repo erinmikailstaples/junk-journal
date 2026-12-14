@@ -82,7 +82,7 @@
 .intro-tag--lime { --x: 1004; --y: 558; --w: 112; }
 .intro-notebook { --x: 535; --y: 183; --w: 515; z-index: 2; }
 
-.intro-tag-label {
+.intro-caption--tag {
     position: absolute;
     left: calc(1004 * var(--u));
     top: calc(558 * var(--u));
@@ -132,7 +132,7 @@
     transform: rotate(3deg);
 }
 
-.intro-slogan-text {
+.intro-caption--slogan {
     position: absolute;
     left: calc(76 * var(--u));
     top: calc(620 * var(--u));
