@@ -2,11 +2,6 @@
 html:not([data-mode="plain"]) body.home-template { background: var(--intro-desk) url("../images/intro/gingham.png") center top / 360px auto repeat; }
 html:not([data-mode="plain"]) body.home-template .desk { background: none; }
 html:not([data-mode="plain"]) body.home-template .open-bar { display: block; margin: 0 0 20px; }
-html:not([data-mode="plain"]) body.home-template .index-tabs,
-html:not([data-mode="plain"]) body.home-template .site-header .wordmark { display: none; }
-html:not([data-mode="plain"]) body.home-template .site-header { margin-bottom: 14px; justify-content: flex-end; }
-html:not([data-mode="plain"]) body.home-template [data-journal-page] { scroll-margin-top: 12px; }
-html:not([data-mode="plain"]) body.home-template .welcome-page { scroll-margin-top: 12px; }
 
 .open-bar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
 .open-bar-logo { display: block; flex: none; }
