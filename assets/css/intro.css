@@ -52,3 +52,6 @@ html[data-intro-state="opening"] { overflow: hidden; }
 
 /* Scene props are decorative; each layout file positions them. Unplaced props stay hidden. */
 .intro-prop, .intro-wordmark, .intro-poster, .intro-slogan, .intro-tag, .intro-caption { position: absolute; display: none; max-width: none; pointer-events: none; }
+
+/* Mobile-only open-book header (styled in open-mobile.css). */
+.open-bar { display: none; }
