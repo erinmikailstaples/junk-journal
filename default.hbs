@@ -6,7 +6,13 @@
     <meta name="color-scheme" content="light">
     <title>{{meta_title}}</title>
     <link rel="stylesheet" href="{{asset "css/journal.css"}}">
+    <link rel="stylesheet" href="{{asset "css/intro.css"}}">
+    <link rel="stylesheet" href="{{asset "css/intro-desktop.css"}}" media="(min-width: 761px)">
+    <link rel="stylesheet" href="{{asset "css/intro-mobile.css"}}" media="(max-width: 760px)">
+    <link rel="stylesheet" href="{{asset "css/open-desktop.css"}}" media="(min-width: 761px)">
+    <link rel="stylesheet" href="{{asset "css/open-mobile.css"}}" media="(max-width: 760px)">
     <script src="{{asset "js/mode.js"}}"></script>
+    <script src="{{asset "js/intro-init.js"}}"></script>
     {{ghost_head}}
 </head>
 <body class="{{body_class}}">
@@ -48,6 +54,7 @@
         <button class="sticker-clear" type="button">Peel everything off this page</button>
     </section>
     <div class="mode-status sr-only" role="status" aria-live="polite"></div>
+    <script src="{{asset "js/intro.js"}}" defer></script>
     <script src="{{asset "js/journal.js"}}" defer></script>
     <script src="{{asset "js/stickers.js"}}" defer></script>
     {{ghost_foot}}

@@ -1,0 +1,54 @@
+/* Intro foundation: tokens, shell and shared buttons. Layout lives in intro-desktop.css / intro-mobile.css. */
+:root {
+    --intro-ink: #362130;
+    --intro-pink: #f27ed5;
+    --intro-lime: #e3ff3e;
+    --intro-desk: #e47ba5;
+}
+
+.intro { display: none; }
+html[data-intro-state="desk"] .intro,
+html[data-intro-state="opening"] .intro {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    overflow: hidden;
+    background: var(--intro-desk);
+    color: var(--intro-ink);
+}
+.intro[hidden] { display: none !important; }
+html[data-intro-state="desk"],
+html[data-intro-state="opening"] { overflow: hidden; }
+
+.intro-gingham {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+.intro-stage { position: absolute; inset: 0; }
+.intro-notebook { position: absolute; left: 50%; top: 50%; height: min(70vh, 590px); transform: translate(-50%, -50%); }
+.intro-actions { position: absolute; left: 0; right: 0; bottom: 24px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+
+.intro-btn {
+    font: inherit;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    color: var(--intro-ink);
+    border: 2px solid var(--intro-ink);
+    border-radius: 999px;
+    padding: 12px 24px;
+    background: #fff;
+    cursor: pointer;
+}
+.intro-btn:hover { background: var(--intro-lime); }
+.intro-btn:focus-visible { outline: 3px solid var(--intro-ink); outline-offset: 3px; }
+.intro-btn--cta { background: var(--intro-lime); box-shadow: 4px 4px 0 var(--intro-ink); }
+.intro-btn--ghost { background: transparent; border-color: transparent; text-transform: none; text-decoration: underline; }
+.intro-btn--skip { position: absolute; top: 28px; right: 28px; z-index: 2; }
+
+/* Scene props are decorative; each layout file positions them. Unplaced props stay hidden. */
+.intro-prop, .intro-wordmark, .intro-poster, .intro-slogan, .intro-tag { position: absolute; display: none; max-width: none; pointer-events: none; }
