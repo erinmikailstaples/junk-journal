@@ -20,6 +20,7 @@ function stubVideo(page) {
 
 test('portrait retains original colors and draws doodles on hover and keyboard focus', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.addInitScript(() => sessionStorage.setItem('ems-intro-seen', '1'));
     await page.goto('/');
     const portrait = page.locator('.portrait-print');
     const doodles = portrait.locator('.portrait-doodles');
@@ -185,6 +186,7 @@ test('Postcrossing stats stay visible on touch and a single tap opens the profil
 
 test('New York player and rain stop on hover exit and navigation', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.addInitScript(() => sessionStorage.setItem('ems-intro-seen', '1'));
     await stubVideo(page);
     await page.goto('/');
     const trigger = page.getByRole('button', { name: 'Brooklyn, NYC (play video)' });
@@ -360,7 +362,10 @@ test('journal fits small phones, tablets, and desktop without horizontal scrolli
     for (const width of [320, 390, 768, 1024, 1440, 1920]) {
         await page.setViewportSize({ width, height: 1000 });
         await page.goto('/');
-        for (const section of ['home', 'about', 'writing', 'projects', 'contact']) {
+        // The mobile open-book homepage replaces the index tabs with page jumps.
+        const sections = width <= 760 ? [] : ['home', 'about', 'writing', 'projects', 'contact'];
+        expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px / initial`).toBe(true);
+        for (const section of sections) {
             await page.locator(`.index-tabs [data-section="${section}"]`).click();
             expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `${width}px / ${section}`).toBe(true);
         }
@@ -368,7 +373,7 @@ test('journal fits small phones, tablets, and desktop without horizontal scrolli
 });
 
 test('condensed journal pages keep their scraps composed at each breakpoint', async ({ page }) => {
-    for (const width of [700, 768, 1024, 1100]) {
+    for (const width of [768, 1024, 1100]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/');
         await page.evaluate(() => document.fonts.ready);
@@ -412,9 +417,7 @@ test('small phones keep the welcome patches in one row', async ({ page }) => {
     const boxes = await Promise.all(patches.map(patch => patch.boundingBox()));
     expect(Math.max(...boxes.map(box => box.y)) - Math.min(...boxes.map(box => box.y))).toBeLessThan(20);
     for (const box of boxes) expect(box.width).toBeGreaterThanOrEqual(44);
-    const logo = await page.locator('.wordmark').boundingBox();
-    const star = await page.locator('.wordmark > span[aria-hidden]').boundingBox();
-    expect(star.y).toBeLessThan(logo.y + logo.height / 2);
+    await expect(page.locator('.open-bar-logo')).toBeVisible();
     for (const selector of ['.tiny-heading', '.resume-scrap']) {
         const lines = await page.locator(selector).evaluate(element => {
             const range = document.createRange();
@@ -423,6 +426,10 @@ test('small phones keep the welcome patches in one row', async ({ page }) => {
         });
         expect(lines, selector).toBe(1);
     }
+    await page.goto('/about/');
+    const logo = await page.locator('.wordmark').boundingBox();
+    const star = await page.locator('.wordmark > span[aria-hidden]').boundingBox();
+    expect(star.y).toBeLessThan(logo.y + logo.height / 2);
 });
 
 test('condensed plain mode stays a single readable document', async ({ page }) => {
@@ -511,7 +518,7 @@ test('tablet article titles do not leave their arrows on a line alone', async ({
 });
 
 test('sticky tabs leave the selected section visible', async ({ page }) => {
-    for (const width of [390, 1024]) {
+    for (const width of [1024]) {
         await page.setViewportSize({ width, height: 900 });
         await page.goto('/');
         await page.locator('.index-tabs [data-section="about"]').click();
@@ -855,4 +862,53 @@ test('desktop intro lays out the desk, is keyboard reachable and passes axe', as
     await page.locator('[data-intro-open]').click();
     await expect(page.locator('html')).toHaveAttribute('data-intro-state', 'open');
     await expect(intro).toBeHidden();
+});
+
+test.describe('click-driven intro opening (#19)', () => {
+    test.use({ reducedMotion: 'no-preference' });
+
+    test('first visit opens the notebook in place, focuses the page and shows once per session', async ({ page }) => {
+        await page.goto('/');
+        const html = page.locator('html');
+        await expect(html).toHaveAttribute('data-intro-state', 'desk');
+        await expect(page.locator('.desk')).toHaveJSProperty('inert', true);
+        await page.locator('[data-intro-open]').click();
+        await expect(html).toHaveAttribute('data-intro-state', 'opening');
+        await expect(html).toHaveAttribute('data-intro-state', 'open', { timeout: 3000 });
+        await expect(page.locator('[data-intro]')).toBeHidden();
+        await expect(page.locator('#site-main')).toBeFocused();
+        await expect(page.locator('.desk')).toHaveJSProperty('inert', false);
+        await page.reload();
+        await expect(html).not.toHaveAttribute('data-intro-state', 'desk');
+        await expect(page.locator('[data-intro]')).toBeHidden();
+    });
+
+    test('Skip intro and Enter directly go straight to the notebook', async ({ page }) => {
+        for (const control of ['[data-intro-skip]', '[data-intro-direct]']) {
+            await page.goto('/');
+            await page.evaluate(() => sessionStorage.clear());
+            await page.reload();
+            await page.locator(control).click();
+            await expect(page.locator('html')).toHaveAttribute('data-intro-state', 'open');
+            await expect(page.locator('#site-main')).toBeFocused();
+        }
+    });
+
+    test('mobile Back to desk returns to the intro, and plain mode skips it', async ({ page }) => {
+        await page.setViewportSize({ width: 390, height: 844 });
+        await page.goto('/');
+        await page.locator('[data-intro-skip]').click();
+        await page.locator('[data-intro-back]').click();
+        await expect(page.locator('html')).toHaveAttribute('data-intro-state', 'desk');
+        await expect(page.locator('[data-intro-open]')).toBeFocused();
+        await page.evaluate(() => { sessionStorage.clear(); localStorage.setItem('ems-site-mode', 'plain'); });
+        await page.reload();
+        await expect(page.locator('[data-intro]')).toBeHidden();
+    });
+});
+
+test('reduced motion visitors skip the intro entirely', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).not.toHaveAttribute('data-intro-state', 'desk');
+    await expect(page.locator('[data-intro]')).toBeHidden();
 });
