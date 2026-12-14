@@ -1,1 +1,150 @@
-/* Desktop intro layout (#17) */
+/* Desktop intro layout (#17). Coordinates are Figma px on a 1440x1000 board, scaled by --u to fit the viewport. */
+.intro {
+    --u: min(calc(100vw / 1440), calc(100vh / 1000));
+}
+
+.intro-stage,
+.intro-actions {
+    left: 50%;
+    top: 50%;
+    right: auto;
+    bottom: auto;
+    width: calc(1440 * var(--u));
+    height: calc(1000 * var(--u));
+    transform: translate(-50%, -50%);
+    isolation: isolate;
+}
+.intro-actions { display: block; pointer-events: none; }
+.intro-actions > * { pointer-events: auto; }
+
+/* Black photocopy backing and ruled desk mat sit under every prop. */
+.intro-stage::before,
+.intro-stage::after {
+    content: "";
+    position: absolute;
+    border-radius: calc(6 * var(--u));
+}
+.intro-stage::before {
+    left: calc(397 * var(--u));
+    top: calc(259.5 * var(--u));
+    width: calc(650 * var(--u));
+    height: calc(635 * var(--u));
+    background: #1f1a1d;
+    transform: rotate(2deg);
+    z-index: -1;
+}
+.intro-stage::after {
+    left: calc(407.5 * var(--u));
+    top: calc(249 * var(--u));
+    width: calc(635 * var(--u));
+    height: calc(624 * var(--u));
+    background:
+        repeating-linear-gradient(to bottom, transparent 0 calc(29 * var(--u)), rgba(54, 33, 48, .12) calc(29 * var(--u)) calc(30 * var(--u))),
+        #e8e5d3;
+    transform: rotate(5deg);
+    z-index: 0;
+    box-shadow: 0 calc(4 * var(--u)) calc(14 * var(--u)) rgba(54, 33, 48, .25);
+}
+
+.intro-prop,
+.intro-wordmark--wide,
+.intro-poster--desktop,
+.intro-slogan,
+.intro-tag--lime,
+.intro-notebook {
+    display: block;
+    position: absolute;
+    left: calc(var(--x) * var(--u));
+    top: calc(var(--y) * var(--u));
+    width: calc(var(--w) * var(--u));
+    height: auto;
+    transform: none;
+    z-index: 1;
+}
+.intro-wordmark--stacked, .intro-poster--mobile, .intro-tag--start { display: none; }
+
+.intro-prop--cables { --x: 403; --y: 118; --w: 135; }
+.intro-prop--usb-cable { --x: 1273; --y: 525; --w: 168; }
+.intro-prop--notes-tape { --x: 30; --y: 480; --w: 200; }
+.intro-prop--macro-pad { --x: 1182; --y: 568; --w: 173; }
+.intro-prop--pen-pot { --x: 278; --y: 77; --w: 104; }
+.intro-prop--monitor { --x: 431; --y: 23; --w: 633; }
+.intro-prop--mic-arm { --x: 0; --y: 406; --w: 360; }
+.intro-prop--coffee { --x: 1125; --y: 349; --w: 191; }
+.intro-prop--controller { --x: 1101; --y: 682; --w: 326; }
+.intro-prop--keyboard { --x: 40; --y: 686; --w: 626; }
+.intro-prop--pen { --x: 953; --y: 252; --w: 135; }
+.intro-prop--headphones { --x: 1057; --y: 65; --w: 332; }
+.intro-prop--checker-tape { --x: 423; --y: 676; --w: 149; }
+.intro-wordmark--wide { --x: 34; --y: 32; --w: 314; }
+.intro-poster--desktop { --x: 44; --y: 191; --w: 413; }
+.intro-slogan { --x: 76; --y: 620; --w: 323; }
+.intro-tag--lime { --x: 1004; --y: 558; --w: 112; }
+.intro-notebook { --x: 535; --y: 183; --w: 515; z-index: 2; }
+
+.intro-caption--tag {
+    position: absolute;
+    left: calc(1004 * var(--u));
+    top: calc(558 * var(--u));
+    width: calc(112 * var(--u));
+    height: calc(53 * var(--u));
+    display: grid;
+    place-items: center;
+    z-index: 3;
+    font-size: calc(13 * var(--u));
+    font-weight: 800;
+    letter-spacing: .02em;
+    text-transform: uppercase;
+    transform: rotate(5deg);
+    pointer-events: none;
+}
+
+.intro-btn { font-size: calc(14 * var(--u)); }
+.intro-btn--cta {
+    position: absolute;
+    left: calc(663 * var(--u));
+    top: calc(805 * var(--u));
+    width: calc(237 * var(--u));
+    height: calc(48 * var(--u));
+    padding: 0;
+    z-index: 4;
+}
+.intro-btn--ghost {
+    position: absolute;
+    left: calc(659 * var(--u));
+    top: calc(900 * var(--u));
+    width: calc(245 * var(--u));
+    padding: calc(4 * var(--u)) 0;
+    font-weight: 500;
+    letter-spacing: 0;
+    z-index: 4;
+}
+.intro-btn--skip {
+    top: calc(28 * var(--u));
+    right: calc(40 * var(--u));
+    width: calc(166 * var(--u));
+    height: calc(52 * var(--u));
+    padding: 0;
+    border-radius: calc(2 * var(--u));
+    background: #f4efdc;
+    text-transform: none;
+    letter-spacing: 0;
+    transform: rotate(3deg);
+}
+
+.intro-caption--slogan {
+    position: absolute;
+    left: calc(76 * var(--u));
+    top: calc(620 * var(--u));
+    width: calc(323 * var(--u));
+    height: calc(60 * var(--u));
+    display: grid;
+    place-items: center;
+    z-index: 2;
+    color: #fff;
+    font-size: calc(14 * var(--u));
+    font-weight: 800;
+    text-transform: uppercase;
+    transform: rotate(2deg);
+    pointer-events: none;
+}

@@ -838,3 +838,21 @@ test('stickers can be dragged straight off the sheet onto the journal', async ({
     expect(Math.abs(box.x + box.width / 2 - drop.x)).toBeLessThan(6);
     expect(Math.abs(box.y + box.height / 2 - drop.y)).toBeLessThan(6);
 });
+
+test('desktop intro lays out the desk, is keyboard reachable and passes axe', async ({ page }) => {
+    await page.goto('/?intro=1');
+    const intro = page.locator('[data-intro]');
+    await expect(intro).toBeVisible();
+    await expect(page.locator('html')).toHaveAttribute('data-intro-state', 'desk');
+    await expect(page.locator('.intro-notebook')).toBeVisible();
+    await expect(page.locator('.intro-prop--monitor')).toHaveAttribute('aria-hidden', 'true');
+    const results = await new AxeBuilder({ page }).include('[data-intro]').analyze();
+    expect(results.violations).toEqual([]);
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Tab');
+    await expect(page.locator('[data-intro-direct]')).toBeFocused();
+    await page.locator('[data-intro-open]').click();
+    await expect(page.locator('html')).toHaveAttribute('data-intro-state', 'open');
+    await expect(intro).toBeHidden();
+});
