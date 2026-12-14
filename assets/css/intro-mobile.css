@@ -1,1 +1,159 @@
-/* Mobile intro layout (#18) */
+/* Mobile intro layout (#18). Figma frame 7:941 (390 x 1120).
+   --u scales the 390px artboard down on narrow screens and, on short screens, far enough that the
+   primary button (bottom edge at 823 design px) stays above the fold. */
+.intro {
+    --u: min(1px, calc(100vw / 390));
+    --u: min(1px, calc(100vw / 390), calc(100vh / 840));
+    --u: min(1px, calc(100vw / 390), calc(100svh / 840));
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+.intro-gingham { position: fixed; }
+
+.intro-stage {
+    position: relative;
+    inset: auto;
+    width: calc(390 * var(--u));
+    height: calc(1120 * var(--u));
+    margin: 0 auto;
+    isolation: isolate;
+}
+.intro-stage::before,
+.intro-stage::after { content: ""; position: absolute; border-radius: calc(8 * var(--u)); }
+.intro-stage::before {
+    z-index: 2;
+    left: calc(18.4 * var(--u));
+    top: calc(371.7 * var(--u));
+    width: calc(304 * var(--u));
+    height: calc(434 * var(--u));
+    background: #424738;
+    transform: rotate(3deg);
+}
+.intro-stage::after {
+    z-index: 3;
+    left: calc(55.1 * var(--u));
+    top: calc(341.8 * var(--u));
+    width: calc(300 * var(--u));
+    height: calc(434 * var(--u));
+    border: 1px solid #332b2b;
+    border-radius: 0;
+    background:
+        linear-gradient(90deg, transparent calc(22 * var(--u)), rgba(171, 117, 135, .25) calc(22 * var(--u)) calc(23 * var(--u)), transparent calc(23 * var(--u))),
+        repeating-linear-gradient(180deg, transparent 0 calc(21 * var(--u)), rgba(145, 153, 130, .35) calc(21 * var(--u)) calc(22 * var(--u))) 0 calc(7 * var(--u)),
+        #e9e5d5;
+    box-shadow: 3px 12px 20px #3d1f382b;
+    transform: rotate(-3deg);
+}
+
+.intro-prop, .intro-wordmark, .intro-poster--mobile, .intro-slogan, .intro-tag--start, .intro-notebook { display: block; height: auto; }
+.intro-caption { display: block; }
+.intro-stage > * { z-index: 1; }
+
+.intro-prop--notes-tape { left: calc(-28 * var(--u)); top: calc(362 * var(--u)); width: calc(100 * var(--u)); }
+.intro-prop--mic-arm { left: calc(-55 * var(--u)); top: calc(541 * var(--u)); width: calc(170 * var(--u)); }
+.intro-prop--coffee { left: calc(18 * var(--u)); top: calc(770 * var(--u)); width: calc(95 * var(--u)); }
+.intro-prop--usb-cable { left: calc(346 * var(--u)); top: calc(990 * var(--u)); width: calc(44 * var(--u)); }
+.intro-prop--macro-pad { left: calc(322 * var(--u)); top: calc(1002 * var(--u)); width: calc(66 * var(--u)); transform: rotate(6deg); }
+.intro-prop--monitor { left: calc(105 * var(--u)); top: calc(274 * var(--u)); width: calc(248 * var(--u)); }
+.intro-prop--controller { left: calc(251 * var(--u)); top: calc(863 * var(--u)); width: calc(135 * var(--u)); }
+.intro-prop--keyboard { left: calc(16 * var(--u)); top: calc(972 * var(--u)); width: calc(281 * var(--u)); }
+
+.intro-notebook {
+    z-index: 4;
+    left: calc(57.7 * var(--u));
+    top: calc(350.6 * var(--u));
+    width: auto;
+    height: calc(366.9 * var(--u));
+    transform: none;
+}
+.intro-prop--pen { z-index: 5; left: calc(292 * var(--u)); top: calc(409 * var(--u)); height: calc(172 * var(--u)); width: auto; }
+.intro-prop--checker-tape { z-index: 5; left: calc(25 * var(--u)); top: calc(714 * var(--u)); width: calc(96 * var(--u)); }
+.intro-tag--start { z-index: 5; left: calc(291.2 * var(--u)); top: calc(690 * var(--u)); width: calc(83.5 * var(--u)); }
+.intro-caption--tag {
+    z-index: 6;
+    left: calc(291.2 * var(--u));
+    top: calc(690 * var(--u));
+    width: calc(83.5 * var(--u));
+    height: calc(39 * var(--u));
+    display: grid;
+    place-items: center;
+    font-size: calc(10 * var(--u));
+    font-weight: 800;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(5deg);
+}
+.intro-slogan { z-index: 5; left: calc(22.9 * var(--u)); top: calc(899 * var(--u)); width: calc(212 * var(--u)); }
+.intro-caption--slogan {
+    z-index: 6;
+    left: calc(22.9 * var(--u));
+    top: calc(899 * var(--u));
+    width: calc(212 * var(--u));
+    height: calc(39 * var(--u));
+    display: grid;
+    place-items: center;
+    color: #f8f0dc;
+    font-size: calc(9.5 * var(--u));
+    font-weight: 700;
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    transform: rotate(2deg);
+}
+
+.intro-poster--mobile { z-index: 6; left: calc(14 * var(--u)); top: calc(81 * var(--u)); width: calc(358 * var(--u)); }
+.intro-prop--headphones { z-index: 7; left: calc(254 * var(--u)); top: calc(168 * var(--u)); width: calc(116 * var(--u)); }
+.intro-wordmark--stacked { z-index: 6; left: calc(12 * var(--u)); top: calc(-4 * var(--u)); width: calc(112 * var(--u)); }
+
+.intro-btn--skip {
+    position: absolute;
+    top: calc(23 * var(--u));
+    left: calc(50% + 90 * var(--u));
+    right: auto;
+    z-index: 8;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 calc(14 * var(--u));
+    border-radius: 0;
+    background: #f6efdc;
+    font-size: 13px;
+    letter-spacing: 0;
+    text-transform: none;
+    transform: rotate(2deg);
+}
+.intro-actions {
+    top: calc(777 * var(--u));
+    bottom: auto;
+    left: 50%;
+    right: auto;
+    z-index: 8;
+    width: calc(342 * var(--u));
+    gap: 0;
+    transform: translateX(-50%);
+}
+.intro-btn--cta {
+    width: 100%;
+    min-height: 44px;
+    height: calc(46 * var(--u));
+    padding: 0;
+    border-radius: 0;
+    background: #e9ff64;
+    box-shadow: 4px 5px 0 #211a1f;
+    font-size: calc(14 * var(--u));
+    font-weight: 900;
+    letter-spacing: 0;
+}
+.intro-btn--cta:hover { background: var(--intro-lime); }
+.intro-btn--ghost {
+    min-height: 44px;
+    padding: 0 12px;
+    margin-top: 2px;
+    border-radius: 0;
+    color: #33272d;
+    font-size: max(12px, calc(13 * var(--u)));
+    font-weight: 500;
+    letter-spacing: 0;
+    text-decoration: none;
+}
+.intro-wordmark--wide { display: none; }
