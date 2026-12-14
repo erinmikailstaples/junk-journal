@@ -1,1 +1,33 @@
-/* Mobile open-book homepage (#21) */
+/* Mobile open-book homepage (#21): logo + Back to desk, two jump buttons, stacked pages on gingham. */
+html:not([data-mode="plain"]) body.home-template { background: var(--intro-desk) url("../images/intro/gingham.png") center top / 360px auto repeat; }
+html:not([data-mode="plain"]) body.home-template .desk { background: none; }
+html:not([data-mode="plain"]) body.home-template .open-bar { display: block; margin: 0 0 20px; }
+html:not([data-mode="plain"]) body.home-template .index-tabs,
+html:not([data-mode="plain"]) body.home-template .site-header .wordmark { display: none; }
+html:not([data-mode="plain"]) body.home-template .site-header { margin-bottom: 14px; justify-content: flex-end; }
+html:not([data-mode="plain"]) body.home-template [data-journal-page] { scroll-margin-top: 12px; }
+html:not([data-mode="plain"]) body.home-template .welcome-page { scroll-margin-top: 12px; }
+
+.open-bar-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.open-bar-logo { display: block; flex: none; }
+.open-bar-logo img { display: block; width: 88px; height: auto; }
+.open-bar-jumps { display: grid; grid-template-columns: 1fr 1.5fr; gap: 12px; margin-top: 16px; }
+.open-bar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 8px 14px;
+    border: 2px solid var(--intro-ink);
+    background: #f7f0dc;
+    color: var(--intro-ink);
+    font-weight: 800;
+    font-size: 15px;
+    text-align: center;
+    text-decoration: none;
+    box-shadow: 3px 3px 0 var(--intro-ink);
+}
+.open-bar-btn--lilac { background: #c9c6ff; }
+.open-bar-back { background: #fff; }
+.open-bar-btn:hover { background: var(--intro-lime); }
+.open-bar-btn:focus-visible { outline: 3px solid var(--intro-ink); outline-offset: 3px; }
