@@ -56,3 +56,18 @@ html[data-intro-state="opening"] { overflow: hidden; }
 
 /* Mobile-only open-book header (styled in open-mobile.css). */
 .open-bar { display: none; }
+
+/* Opening transition (#19): the desk clears, the notebook cover swells and fades into the open spread in place. */
+@media (prefers-reduced-motion: no-preference) {
+    html[data-intro-state="opening"] .intro { pointer-events: none; animation: intro-reveal 900ms ease-in forwards; }
+    html[data-intro-state="opening"] .intro-stage > :not(.intro-notebook) { animation: intro-clear 350ms ease-out forwards; }
+    html[data-intro-state="opening"] .intro-actions,
+    html[data-intro-state="opening"] .intro-btn--skip { animation: intro-clear 200ms ease-out forwards; }
+    html[data-intro-state="opening"] .intro-notebook { transform-origin: 50% 50%; animation: intro-cover 900ms cubic-bezier(.4, 0, .2, 1) forwards; }
+}
+@keyframes intro-clear { to { opacity: 0; } }
+@keyframes intro-cover { 0% { scale: 1; opacity: 1; } 55% { scale: 1.12; opacity: 1; } 100% { scale: 1.25; opacity: 0; } }
+@keyframes intro-reveal { 0%, 45% { background-color: var(--intro-desk); } 100% { background-color: transparent; } }
+@media (prefers-reduced-motion: no-preference) {
+    html[data-intro-state="opening"] .intro-gingham { animation: intro-clear 700ms 200ms ease-in forwards; }
+}
