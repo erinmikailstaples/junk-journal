@@ -51,5 +51,4 @@ html[data-intro-state="opening"] { overflow: hidden; }
 .intro-btn--skip { position: absolute; top: 28px; right: 28px; z-index: 2; }
 
 /* Scene props are decorative; each layout file positions them. Unplaced props stay hidden. */
-.intro-prop, .intro-wordmark, .intro-poster, .intro-slogan, .intro-tag { position: absolute; display: none; max-width: none; pointer-events: none; }
-.intro-tag-label, .intro-slogan-text { display: none; }
+.intro-prop, .intro-wordmark, .intro-poster, .intro-slogan, .intro-tag, .intro-caption { position: absolute; display: none; max-width: none; pointer-events: none; }
