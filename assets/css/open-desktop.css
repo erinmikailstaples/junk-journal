@@ -1,1 +1,30 @@
-/* Desktop open-book homepage (#20) */
+/* Desktop open-book homepage (#20). Figma 20:1780; annotation 31:4. */
+@media (min-width: 1101px) {
+    /* Pink gingham desk carried over from the intro scene. */
+    html:not([data-mode="plain"]) body.home-template {
+        background: radial-gradient(ellipse at 20% 0, #fff6 0, #ffffff22 35%, transparent 75%) fixed, url("../images/intro/gingham.png") center top / cover no-repeat fixed, #ebb0cb;
+    }
+    html:not([data-mode="plain"]) body.home-template .desk {
+        --side: calc((100vw - 1197px) / 2);
+        max-width: none;
+        padding: 36px max(62px, var(--side)) 24px max(24px, var(--side));
+    }
+    html:not([data-mode="plain"]) body.home-template .site-header { margin-bottom: 33px; }
+    html:not([data-mode="plain"]) body.home-template .wordmark { flex: none; }
+
+    /* First choices: generous hit areas with a visible hover and keyboard focus. */
+    body.home-template .home-spread :is(.camp-patch, .resume-scrap, .clippings a) { position: relative; }
+    body.home-template .home-spread :is(.camp-patch, .resume-scrap, .clippings a)::after {
+        content: "";
+        position: absolute;
+        inset: -8px;
+    }
+    body.home-template .home-spread :is(.camp-patch, .portrait-print, .resume-scrap, .pink-note, .hello-ticket, .clippings a):focus-visible {
+        outline: 3px solid #171717;
+        outline-offset: 5px;
+        box-shadow: 0 0 0 6px var(--intro-lime, #e3ff3e);
+    }
+    body.home-template .camp-patch:is(:hover, :focus-visible) > span:not(.sr-only) { background: var(--intro-lime, #e3ff3e); }
+    body.home-template .resume-scrap:is(:hover, :focus-visible) { background: var(--intro-lime, #e3ff3e); color: #171717; }
+    body.home-template .index-tab:focus-visible { outline: 3px solid #171717; outline-offset: 2px; }
+}

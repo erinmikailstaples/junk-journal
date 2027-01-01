@@ -1,7 +1,7 @@
 (() => {
-    // Feature flag: the click-driven intro is built across several PRs and is switched on in the opening-transition ticket.
-    // Append ?intro=1 to force it for previews and tests.
-    const ENABLED = false;
+    // The intro is on; ?intro=1 forces it for previews and tests even when it would normally be skipped.
+
+    const ENABLED = true;
     const root = document.documentElement;
     try {
         const forced = /[?&]intro=1(?:&|$)/.test(location.search);

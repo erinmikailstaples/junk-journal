@@ -8,8 +8,8 @@
 
     const shell = document.querySelector('.desk');
     const main = document.getElementById('site-main');
-    // Duration of the opening transition; the opening ticket raises this to match its CSS.
-    const OPENING_MS = 0;
+    // Keep in sync with the opening animation in intro.css; reduced motion opens instantly.
+    const OPENING_MS = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 900;
     let timer = 0;
     document.body.prepend(intro);
 
